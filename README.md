@@ -9,6 +9,8 @@ gráfico de receitas x despesas, tabela de lançamentos com filtros e exportaç�
 
 **[▶ Demo ao vivo](https://kevymluccas.github.io/painel-financeiro-vue/)**
 
+[![Captura de tela do Painel Financeiro](docs/painel.png)](https://kevymluccas.github.io/painel-financeiro-vue/)
+
 ![Vue 3](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)

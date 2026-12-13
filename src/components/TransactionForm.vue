@@ -41,21 +41,20 @@ function enviar() {
 </script>
 
 <template>
-  <section class="card formulario" aria-labelledby="titulo-form">
-    <header class="card__header">
-      <div>
-        <h2 id="titulo-form" class="card__title">Novo lançamento</h2>
-        <p class="card__subtitle">Salvo no seu navegador (localStorage)</p>
-      </div>
+  <section class="painel formulario" aria-labelledby="titulo-form">
+    <header class="painel__cabecalho">
+      <h2 id="titulo-form" class="painel__titulo">Novo lançamento</h2>
+      <p class="painel__meta">Salvo neste navegador</p>
     </header>
 
-    <form novalidate @submit.prevent="enviar">
-      <fieldset class="segmentado" aria-label="Tipo">
-        <label :class="{ ativo: form.tipo === 'receita' }" class="segmentado__opcao segmentado__opcao--receita">
+    <form class="painel__corpo" novalidate @submit.prevent="enviar">
+      <fieldset class="segmentado">
+        <legend class="sr-only">Tipo</legend>
+        <label :class="{ ativo: form.tipo === 'receita' }" class="segmentado__opcao">
           <input v-model="form.tipo" type="radio" name="tipo" value="receita" />
           Receita
         </label>
-        <label :class="{ ativo: form.tipo === 'despesa' }" class="segmentado__opcao segmentado__opcao--despesa">
+        <label :class="{ ativo: form.tipo === 'despesa' }" class="segmentado__opcao">
           <input v-model="form.tipo" type="radio" name="tipo" value="despesa" />
           Despesa
         </label>
@@ -78,16 +77,19 @@ function enviar() {
 
       <div class="linha">
         <div class="campo">
-          <label for="f-valor">Valor (R$)</label>
-          <input
-            id="f-valor"
-            v-model="form.valor"
-            type="text"
-            inputmode="decimal"
-            placeholder="0,00"
-            :aria-invalid="Boolean(erros.valor)"
-            aria-describedby="e-valor"
-          />
+          <label for="f-valor">Valor</label>
+          <div class="moeda">
+            <span class="moeda__prefixo" aria-hidden="true">R$</span>
+            <input
+              id="f-valor"
+              v-model="form.valor"
+              type="text"
+              inputmode="decimal"
+              placeholder="0,00"
+              :aria-invalid="Boolean(erros.valor)"
+              aria-describedby="e-valor"
+            />
+          </div>
           <p v-if="erros.valor" id="e-valor" class="erro">{{ erros.valor }}</p>
         </div>
         <div class="campo">
@@ -117,8 +119,10 @@ function enviar() {
         <p v-if="erros.categoria" id="e-categoria" class="erro">{{ erros.categoria }}</p>
       </div>
 
-      <button type="submit" class="btn btn--primario btn--bloco">Adicionar lançamento</button>
-      <p class="sucesso" role="status" aria-live="polite">{{ mensagem }}</p>
+      <div class="rodape">
+        <p class="sucesso" role="status" aria-live="polite">{{ mensagem }}</p>
+        <button type="submit" class="btn btn--primario">Adicionar lançamento</button>
+      </div>
     </form>
   </section>
 </template>
@@ -127,36 +131,51 @@ function enviar() {
 form {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 12px;
 }
 
 .linha {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  gap: 12px;
 }
 
 .segmentado {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.25rem;
-  padding: 0.25rem;
   margin: 0;
-  border: 1px solid var(--border);
+  padding: 0;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background: var(--bg);
+  overflow: hidden;
 }
 
 .segmentado__opcao {
   position: relative;
   display: flex;
   justify-content: center;
-  padding: 0.45rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
+  align-items: center;
+  height: 30px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
-  transition: background 0.15s, color 0.15s;
+  background: var(--surface-sunken);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.segmentado__opcao + .segmentado__opcao {
+  border-left: 1px solid var(--border-strong);
+}
+
+.segmentado__opcao:hover {
+  color: var(--text);
+}
+
+.segmentado__opcao.ativo {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: inset 0 -2px 0 var(--text);
 }
 
 .segmentado__opcao input {
@@ -171,24 +190,46 @@ form {
 
 .segmentado__opcao:has(input:focus-visible) {
   outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline-offset: -2px;
 }
 
-.segmentado__opcao--receita.ativo {
-  background: color-mix(in srgb, var(--green) 18%, transparent);
-  color: var(--green);
+.moeda {
+  position: relative;
 }
 
-.segmentado__opcao--despesa.ativo {
-  background: color-mix(in srgb, var(--red) 18%, transparent);
-  color: var(--red);
+.moeda__prefixo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.moeda input {
+  padding-left: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 
 .sucesso {
-  min-height: 1.2em;
   margin: 0;
-  color: var(--green);
-  font-size: 0.875rem;
+  color: var(--pos);
+  font-size: 12.5px;
+  line-height: 1.3;
 }
 
 @media (max-width: 380px) {

@@ -3,7 +3,9 @@ import {
   addMonths,
   agruparPorMes,
   calcularTotais,
+  composicaoPorCategoria,
   indicadoresDoMes,
+  margem,
   mesesDisponiveis,
   variacao,
 } from '../src/lib/finance'
@@ -72,6 +74,32 @@ describe('indicadoresDoMes', () => {
     expect(k.variacao.receitas).toBeCloseTo(0.8003)
     expect(k.variacao.despesas).toBeCloseTo(860.3 / 400 - 1)
     expect(k.variacao.ticketMedio).toBeCloseTo(-0.09985)
+  })
+})
+
+describe('margem', () => {
+  it('divide o saldo pelas receitas e retorna null sem receita', () => {
+    expect(margem({ receitas: 1800.3, saldo: 940 })).toBeCloseTo(0.52214)
+    expect(margem({ receitas: 0, saldo: -50 })).toBeNull()
+  })
+})
+
+describe('composicaoPorCategoria', () => {
+  it('agrupa o mês por categoria, ordena do maior para o menor e calcula a participação', () => {
+    const c = composicaoPorCategoria(LANCAMENTOS, '2026-02')
+    expect(c.receitas.map((l) => l.categoria)).toEqual(['Vendas no balcão', 'Encomendas'])
+    expect(c.receitas[0]?.valor).toBe(1500.2)
+    expect(c.receitas[0]?.participacao).toBeCloseTo(1500.2 / 1800.3)
+    expect(c.despesas.map((l) => [l.categoria, l.valor])).toEqual([
+      ['Aluguel', 650],
+      ['Energia e água', 210.3],
+    ])
+    const soma = c.despesas.reduce((acc, l) => acc + l.participacao, 0)
+    expect(soma).toBeCloseTo(1)
+  })
+
+  it('retorna listas vazias para mês sem lançamentos', () => {
+    expect(composicaoPorCategoria(LANCAMENTOS, '2025-07')).toEqual({ receitas: [], despesas: [] })
   })
 })
 

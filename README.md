@@ -20,10 +20,14 @@ gráfico de receitas x despesas, tabela de lançamentos com filtros e exportaç�
 
 ## Funcionalidades
 
-- **Indicadores do mês**: receitas, despesas, saldo e ticket médio, com a variação percentual em
-  relação ao mês anterior (verde quando melhora, vermelho quando piora; em despesas, subir é ruim).
+- **Indicadores do mês**: receitas, despesas, saldo, margem e ticket médio, com a variação em relação
+  ao mês anterior e o valor de comparação (verde quando melhora, vermelho quando piora; em despesas,
+  subir é ruim; a margem varia em pontos percentuais).
 - **Mês de referência** selecionável no topo da página.
-- **Gráfico mensal** de receitas x despesas dos últimos 12 meses, com saldo no tooltip.
+- **Gráfico mensal** de receitas x despesas dos últimos 12 meses, com o mês de referência em destaque
+  e saldo no tooltip.
+- **Resultado do mês por categoria**: receitas e despesas agrupadas, com participação de cada categoria
+  e saldo/margem no rodapé.
 - **Tabela de lançamentos** com busca (ignora acentos e maiúsculas), filtro por categoria e por tipo
   (receita/despesa), ordenação por data ou valor e paginação (10, 20 ou 50 por página).
 - **Novo lançamento** com validação (data, descrição, categoria compatível com o tipo e valor no
@@ -31,8 +35,11 @@ gráfico de receitas x despesas, tabela de lançamentos com filtros e exportaç�
 - **Remover lançamentos** e **restaurar dados de exemplo** a qualquer momento.
 - **Exportar CSV** da tabela filtrada: separador `;`, vírgula decimal e UTF-8 com BOM, para abrir
   direto no Excel/LibreOffice em português. Campos são protegidos contra injeção de fórmulas.
-- **Tema escuro**, layout **responsivo** (no celular a tabela vira cartões) e valores formatados
-  com `Intl.NumberFormat('pt-BR')`.
+- **Visual sóbrio de software financeiro**: tema claro, uma única cor de destaque, verde e vermelho só
+  para sinal de valor, números com algarismos tabulares alinhados à direita e fonte IBM Plex Sans
+  empacotada no build (sem chamadas a serviços externos).
+- Layout **responsivo**: no celular a tabela vira um extrato (descrição e valor em cima, data e
+  categoria embaixo). Valores formatados com `Intl.NumberFormat('pt-BR')`.
 
 ## Stack
 
@@ -65,7 +72,8 @@ painel-financeiro-vue/
 ├── public/favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── KpiCards.vue           # cartões de indicadores do mês
+│   │   ├── CategoryBreakdown.vue  # resultado do mês por categoria
+│   │   ├── KpiCards.vue           # faixa de indicadores do mês
 │   │   ├── MonthlyChart.vue       # gráfico receitas x despesas (12 meses)
 │   │   ├── TransactionForm.vue    # formulário de novo lançamento
 │   │   └── TransactionTable.vue   # tabela com busca, filtros, ordenação, paginação e CSV
@@ -74,7 +82,7 @@ painel-financeiro-vue/
 │   ├── lib/                       # regras de negócio em TypeScript puro (sem Vue)
 │   │   ├── csv.ts                 # geração do CSV
 │   │   ├── filters.ts             # busca, filtros, ordenação e paginação
-│   │   ├── finance.ts             # totais, agrupamento mensal e variações
+│   │   ├── finance.ts             # totais, agrupamento mensal, variações, margem e categorias
 │   │   ├── format.ts              # moeda, percentual, datas e meses em pt-BR
 │   │   ├── mockData.ts            # gerador determinístico de dados fictícios
 │   │   ├── storage.ts             # leitura/escrita segura no localStorage

@@ -123,6 +123,51 @@ export function indicadoresDoMes(lancamentos: readonly Lancamento[], mes: string
   }
 }
 
+/** Margem do resultado sobre as receitas (0.25 = 25%). `null` quando não há receita. */
+export function margem(totais: Pick<Totais, 'receitas' | 'saldo'>): number | null {
+  if (totais.receitas === 0) return null
+  return totais.saldo / totais.receitas
+}
+
+export interface LinhaCategoria {
+  categoria: string
+  valor: number
+  /** Participação no total do próprio tipo (0 a 1). */
+  participacao: number
+}
+
+export interface ComposicaoMes {
+  receitas: LinhaCategoria[]
+  despesas: LinhaCategoria[]
+}
+
+/**
+ * Receitas e despesas do mês agrupadas por categoria, da maior para a menor,
+ * com a participação de cada uma no total do seu tipo.
+ */
+export function composicaoPorCategoria(lancamentos: readonly Lancamento[], mes: string): ComposicaoMes {
+  const somas = { receita: new Map<string, number>(), despesa: new Map<string, number>() }
+  const totais = { receita: 0, despesa: 0 }
+
+  for (const l of filtrarPorMes(lancamentos, mes)) {
+    const cent = Math.round(l.valor * 100)
+    const mapa = somas[l.tipo]
+    mapa.set(l.categoria, (mapa.get(l.categoria) ?? 0) + cent)
+    totais[l.tipo] += cent
+  }
+
+  const linhas = (tipo: 'receita' | 'despesa'): LinhaCategoria[] =>
+    [...somas[tipo]]
+      .map(([categoria, cent]) => ({
+        categoria,
+        valor: cent / 100,
+        participacao: totais[tipo] > 0 ? cent / totais[tipo] : 0,
+      }))
+      .sort((a, b) => b.valor - a.valor || a.categoria.localeCompare(b.categoria, 'pt-BR'))
+
+  return { receitas: linhas('receita'), despesas: linhas('despesa') }
+}
+
 /** Meses (AAAA-MM) que possuem lançamentos, do mais recente para o mais antigo. */
 export function mesesDisponiveis(lancamentos: readonly Lancamento[]): string[] {
   return [...new Set(lancamentos.map((l) => monthKey(l.data)))].sort().reverse()

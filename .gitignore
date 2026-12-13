@@ -1,0 +1,17 @@
+# Dependências e build
+node_modules/
+dist/
+dist-ssr/
+*.local
+coverage/
+
+# Logs
+npm-debug.log*
+*.log
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

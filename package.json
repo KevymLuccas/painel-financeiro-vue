@@ -1,0 +1,33 @@
+{
+  "name": "painel-financeiro-vue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Painel de fluxo de caixa para pequenos negócios, feito com Vue 3, TypeScript e Vite (dados fictícios).",
+  "license": "MIT",
+  "author": "Kevym Luccas",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.3",
+    "vue": "^3.5.47",
+    "vue-chartjs": "^5.3.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.1"
+  }
+}
